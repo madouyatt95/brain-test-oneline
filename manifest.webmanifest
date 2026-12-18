@@ -1,0 +1,19 @@
+{
+  "name": "Brain Test — One Line",
+  "short_name": "Brain Test",
+  "description": "Relie tous les cercles en un seul trait continu, sans diagonales et sans lever la craie !",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#16201c",
+  "theme_color": "#16201c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
