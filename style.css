@@ -44,17 +44,27 @@ html[data-theme='neon'] {
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  background-color: #121a17;
+}
+
+html[data-theme='neon'] {
+  background-color: #070a12;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
+  min-height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
-  background: radial-gradient(circle at 50% 35%, var(--bg-center) 0%, var(--bg-edge) 100%);
+  background-color: var(--bg-edge);
+  background-image: radial-gradient(circle at 50% 35%, var(--bg-center) 0%, var(--bg-edge) 100%);
   color: var(--text);
   font-family: var(--font-ui);
 }
@@ -63,7 +73,7 @@ body {
 html[data-theme='chalk'] body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -40px;
   pointer-events: none;
   opacity: 0.055;
   background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.6px, transparent 0.6px),
@@ -73,17 +83,20 @@ html[data-theme='chalk'] body::before {
 }
 
 .app-shell {
-  position: relative;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
   width: 100%;
   max-width: 480px;
-  height: 100dvh;
   margin: 0 auto;
   padding:
-    max(12px, env(safe-area-inset-top))
+    calc(env(safe-area-inset-top, 0px) + 22px)
     16px
-    max(14px, env(safe-area-inset-bottom));
+    calc(env(safe-area-inset-bottom, 0px) + 20px);
   gap: 10px;
 }
 
@@ -315,7 +328,7 @@ html[data-theme='chalk'] body::before {
   position: relative;
   width: 100%;
   height: 100%;
-  max-height: 520px;
+  max-height: 100%;
   border-radius: 24px;
   background: var(--frame-bg);
   border: 1.5px solid var(--frame-border);

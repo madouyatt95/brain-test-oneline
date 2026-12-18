@@ -115,8 +115,11 @@
     save.theme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     themeIcon.textContent = theme === 'chalk' ? '🌙' : '🖍️';
+    const edgeColor = theme === 'chalk' ? '#121a17' : '#070a12';
+    document.documentElement.style.backgroundColor = edgeColor;
+    document.body.style.backgroundColor = edgeColor;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'chalk' ? '#16201c' : '#070a12');
+    if (metaTheme) metaTheme.setAttribute('content', edgeColor);
     persistSave();
   }
 
@@ -246,16 +249,16 @@
 
     if (!state.level) return;
 
-    const padX = 24;
-    const padY = 26;
+    const padX = 20;
+    const padY = 22;
     const availW = state.width - padX * 2;
     const availH = state.height - padY * 2;
-    const size = Math.floor(Math.min(availW / state.level.cols, availH / state.level.rows, 84));
+    const size = Math.floor(Math.min(availW / state.level.cols, availH / state.level.rows, 96));
 
     state.cellSize = Math.max(36, size);
     state.offsetX = (state.width - state.cellSize * state.level.cols) / 2;
     state.offsetY = (state.height - state.cellSize * state.level.rows) / 2;
-    state.radius = Math.max(13, Math.min(26, state.cellSize * 0.31));
+    state.radius = Math.max(13, Math.min(30, state.cellSize * 0.32));
   }
 
   function cellCenter(r, c) {
